@@ -25,7 +25,7 @@ about appearance: layout, spacing, sizing, alignment, fill colours or readabilit
 
 `soffice` on PATH and `pdftoppm` (poppler-utils). The helper script is
 `scripts/office_convert.sh` inside this skill's directory
-(`~/.hermes/skills/productivity/office-render/scripts/office_convert.sh`).
+(`~/.hermes/skills/office-render/scripts/office_convert.sh`).
 
 ## How to Run
 

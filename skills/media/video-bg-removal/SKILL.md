@@ -78,12 +78,12 @@ export BIREFNET_WORKFLOW=/home/rus/workflows/birefnet_api.json
 
 ### Порядок работы
 
-Все скрипты лежат в `scripts/` рядом с этим файлом (в Hermes: `~/.hermes/skills/media/video-bg-removal/scripts`). Пути к папкам — **обязательные
+Все скрипты лежат в `scripts/` рядом с этим файлом (в Hermes: `~/.hermes/skills/video-bg-removal/scripts`). Пути к папкам — **обязательные
 аргументы**, ничего не зашито.
 
 ```bash
 py=~/.hermes/venvs/video/bin/python
-sk=~/.hermes/skills/media/video-bg-removal/scripts
+sk=~/.hermes/skills/video-bg-removal/scripts
 
 # 1. проверить окружение
 "$py" "$sk/doctor.py"

@@ -24,7 +24,7 @@ Load this skill when the deliverable is a PDF produced from a `.docx`, `.xlsx` o
 
 `soffice` on PATH (Debian/Ubuntu: `apt-get install -y libreoffice-writer libreoffice-calc
 libreoffice-impress`). The helper script is `scripts/office_convert.sh` inside this skill's
-directory (`~/.hermes/skills/productivity/office-export-pdf/scripts/office_convert.sh`).
+directory (`~/.hermes/skills/office-export-pdf/scripts/office_convert.sh`).
 
 ## How to Run
 

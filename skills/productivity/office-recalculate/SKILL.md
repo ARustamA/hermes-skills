@@ -24,7 +24,7 @@ written and its result is needed.
 ## Prerequisites
 
 `soffice` on PATH. The helper script is `scripts/office_convert.sh` inside this skill's
-directory (`~/.hermes/skills/productivity/office-recalculate/scripts/office_convert.sh`).
+directory (`~/.hermes/skills/office-recalculate/scripts/office_convert.sh`).
 Python: `~/.hermes/venvs/office/bin/python` with `openpyxl`.
 
 ## How to Run
