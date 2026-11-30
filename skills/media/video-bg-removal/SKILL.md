@@ -46,8 +46,8 @@ metadata:
 
 Проверка (секунды на ролик) — длина разброса цвета фона по кадрам:
 
-```powershell
-& $py "$sk\bg_stability.py" 'video\3\фон'      # L2 > 25 -> фон меняется
+```bash
+~/.hermes/venvs/video/bin/python scripts/bg_stability.py 'video/3/фон'   # L2 > 25 -> фон меняется
 ```
 
 Результат `3-4.mp4`: разброс 243 → меняется, нужен per-frame. `5-4.mp4`: 258 →
@@ -65,9 +65,11 @@ metadata:
 
 Если пути другие — задай переменные окружения **до** запуска:
 
-```powershell
-$env:BIREFNET_COMFY_ROOT = 'D:\ComfyUI'
-$env:BIREFNET_WEIGHTS   = 'D:\ComfyUI\models\background_removal\birefnet.safetensors'
+```bash
+export BIREFNET_COMFY_ROOT=/opt/ComfyUI                                   # back-end `local`
+export BIREFNET_WEIGHTS=/opt/ComfyUI/models/background_removal/birefnet.safetensors
+export COMFYUI_URL=http://192.168.1.140:8188                              # back-end `comfy`
+export BIREFNET_WORKFLOW=/home/rus/workflows/birefnet_api.json
 ```
 
 `doctor.py` печатает, чего не хватает, и код возврата 1 — если проблемы.
@@ -76,39 +78,39 @@ $env:BIREFNET_WEIGHTS   = 'D:\ComfyUI\models\background_removal\birefnet.safeten
 
 ### Порядок работы
 
-Все скрипты лежат в `scripts/` рядом с этим файлом. Пути к папкам — **обязательные
+Все скрипты лежат в `scripts/` рядом с этим файлом (в Hermes: `~/.hermes/skills/media/video-bg-removal/scripts`). Пути к папкам — **обязательные
 аргументы**, ничего не зашито.
 
-```powershell
+```bash
 py=~/.hermes/venvs/video/bin/python
-$sk = "$env:USERPROFILE\.dsh\skills\video-bg-removal\scripts"
+sk=~/.hermes/skills/media/video-bg-removal/scripts
 
 # 1. проверить окружение
-& $py "$sk\doctor.py"
+"$py" "$sk/doctor.py"
 
 # 1a. проверить, меняется ли фон (если меняется - см. --bg-mode ниже)
-& $py "$sk\bg_stability.py" 'video\3\фон'
+"$py" "$sk/bg_stability.py" 'video/3/фон'
 
-# 2. снять фон (кадры RGBA в out/clip/frames/)
-& $py "$sk\bgremove.py" --src 'video\3\фон\1-1.mp4' --out 'out/1-1'
+# 2. снять фон (кадры RGBA в out/1-1/frames/)
+"$py" "$sk/bgremove.py" --src 'video/3/фон/1-1.mp4' --out 'out/1-1'
 
 # 2a. если фон перекрашивается во времени:
-& $py "$sk\bgremove.py" --src 'video\3\фон\3-4.mp4' --out 'out/3-4' --bg-mode per-frame
+"$py" "$sk/bgremove.py" --src 'video/3/фон/3-4.mp4' --out 'out/3-4' --bg-mode per-frame
 
 # 3. собрать webm с альфой + превью на зелёном
-& $py "$sk\encode.py" --out 'out/1-1'
+"$py" "$sk/encode.py" --out 'out/1-1'
 
 # 4. посчитать QC (кайма, размытие края, стабильность)
-& $py "$sk\qc_all_frames.py" --out 'out/1-1'
+"$py" "$sk/qc_all_frames.py" --out 'out/1-1'
 
 # 5. проверить результат ПО ИСХОДНИКУ (обратная сборка должна вернуть кадр)
-& $py "$sk\verify_against_source.py" --src 'video\3\фон\3-4.mp4' --out 'out/3-4'
+"$py" "$sk/verify_against_source.py" --src 'video/3/фон/3-4.mp4' --out 'out/3-4'
 ```
 
 ### Пакетно (папка роликов)
 
-```powershell
-& $py "$sk\batch.py" --src-dir 'video\3\фон' --out-dir 'video\3\out'
+```bash
+"$py" "$sk/batch.py" --src-dir 'video/3/фон' --out-dir 'video/3/out'
 ```
 
 На каждый ролик: `bgremove` → `encode` → `qc`, в конце сводная таблица.
@@ -121,12 +123,12 @@ $sk = "$env:USERPROFILE\.dsh\skills\video-bg-removal\scripts"
 
 ### Другие форматы
 
-```powershell
+```bash
 # анимированный WebP с альфой (ffmpeg читает альфу, проверка честная)
-& $py "$sk\make_webp.py" --out 'out/1-1'
+"$py" "$sk/make_webp.py" --out 'out/1-1'
 
-# демо: персонаж поверх реального фона (проект «фоны»)
-"$py" scripts/demo_composite.py --out out/1-1 --bg /path/to/base.webp
+# демо: персонаж поверх реального фона
+"$py" "$sk/demo_composite.py" --out 'out/1-1' --bg '/path/to/base.webp'
 ```
 
 ## Quick Reference
