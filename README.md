@@ -3,7 +3,7 @@
 Набор скиллов для [Hermes Agent](https://github.com/NousResearch/hermes-agent) — порт
 рабочих скиллов из моей конфигурации DeepSeek Harness на Ubuntu-сервер (Hermes VM101).
 
-Формат совместим с Hermes: `<категория>/<скилл>/SKILL.md` (+ `scripts/`, `references/`).
+Формат совместим с Hermes: `skills/<категория>/<скилл>/SKILL.md` (+ `scripts/`, `references/`).
 
 ## Что внутри
 
@@ -27,7 +27,7 @@
 ```bash
 hermes skills tap add ARustamA/hermes-skills     # добавить репозиторий как источник
 hermes skills search hermes-skills               # найти скиллы
-hermes skills install ARustamA/hermes-skills/productivity/office-docx
+hermes skills install ARustamA/hermes-skills/skills/productivity/office-docx
 ```
 
 Либо вручную:
