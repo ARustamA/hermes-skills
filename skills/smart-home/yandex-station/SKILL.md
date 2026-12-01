@@ -24,7 +24,7 @@ Load this skill when the task touches the Station: «Алиса не отвеч�
 
 ## Prerequisites
 
-- `scripts/station.sh` — обёртка этого скилла (`~/.hermes/skills/yandex-station/scripts/station.sh`).
+- `scripts/station.sh` — обёртка этого скилла, лежит рядом с этим файлом: `<каталог скилла>/scripts/station.sh` (при установке из git-репозитория на сервере — `/home/rus/hermes-skills/skills/smart-home/yandex-station/scripts/station.sh`).
 - Конфиг подключения: `~/.config/hermes-skills/yandex-station.env` (создаётся один раз):
   ```
   STATION_HOST=<ip станции>
