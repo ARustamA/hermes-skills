@@ -20,6 +20,7 @@
 | `software-development/ub-mode` | Дисциплина правки кода: work → right → practice |
 | `software-development/karpathy-guidelines` | Простота, хирургичность, проверяемость |
 | `research/understanding-anything` | Разбор темы через мыслительные фреймворки |
+| `smart-home/yandex-station` | Управление рутованной Яндекс Станцией (SSH+ADB), мост диалогов |
 | `media/video-bg-removal` | Снятие однотонного фона с видео с честной альфой |
 
 ## Установка в Hermes
